@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiwi Innovate — Conference &amp; Payment Management Dashboard</title>
+  <link rel="stylesheet" href="styles.css?v=20261202q" />
+</head>
+<body>
+  <!-- ==================== PRE-DASHBOARD ADMIN LOGIN PAGE ==================== -->
+  <section id="portalLoginScreen" class="portal-login-screen" aria-label="Kiwi Innovate Admin Login">
+    <div class="portal-ribbon portal-ribbon-top-left" aria-hidden="true"></div>
+    <div class="portal-ribbon portal-ribbon-bottom-left" aria-hidden="true"></div>
+    <div class="portal-ribbon portal-ribbon-top-right" aria-hidden="true"></div>
+
+    <div class="portal-login-container">
+      <!-- Left Branding Panel -->
+      <div class="portal-hero">
+        <div class="portal-logo-wrap">
+          <img
+            src="assets/kiwi-innovate-logo.png?v=20261202o"
+            alt="Kiwi Innovate Logo"
+            class="portal-logo-img"
+          />
+        </div>
+
+        <h1 class="portal-brand-heading">
+          <span class="brand-navy">Kiwi</span> <span class="brand-crimson">Innovate</span>
+        </h1>
+        <p class="portal-tagline">
+          Research <span class="dot">&bull;</span> Publish <span class="dot">&bull;</span> Grow
+        </p>
+        <div class="portal-accent-rule" aria-hidden="true">
+          <span class="rule-crimson"></span>
+          <span class="rule-navy"></span>
+        </div>
+
+        <h2 class="portal-welcome-title">Welcome Back!</h2>
+        <p class="portal-welcome-copy">
+          Sign in to access your Admin Portal and manage conferences, authors &amp; payments.
+        </p>
+
+        <div class="portal-features-row">
+          <div class="portal-feature-item">
+            <span class="portal-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </span>
+            <span>Manage<br />Author Details</span>
+          </div>
+
+          <div class="portal-feature-item">
+            <span class="portal-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </span>
+            <span>Track Your<br />Payments</span>
+          </div>
+
+          <div class="portal-feature-item">
+            <span class="portal-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </span>
+            <span>View Your<br />Publications</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Card -->
+      <div class="portal-card">
+        <div class="portal-card-header">
+          <h2>Kiwi Innovate</h2>
+          <div class="portal-card-subline">
+            <span></span>
+            <p id="portalCardSubtitle">Admin Login</p>
+            <span></span>
+          </div>
+        </div>
+
+        <form id="portalLoginForm" class="portal-card-form" novalidate>
+          <div id="portalLoginAlert" class="form-alert hidden" role="alert"></div>
+
+          <div class="portal-input-box">
+            <label for="portalAdminNameInput" class="sr-only">Admin Name</label>
+            <span class="portal-input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <input
+              id="portalAdminNameInput"
+              type="text"
+              required
+              autocomplete="username"
+              placeholder="Admin Name"
+            />
+          </div>
+
+          <div class="portal-input-box">
+            <label for="portalPasswordInput" class="sr-only">Password</label>
+            <span class="portal-input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input
+              id="portalPasswordInput"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Password"
+            />
+            <button
+              type="button"
+              class="toggle-password-btn portal-eye-btn"
+              data-target="portalPasswordInput"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+
+          <div id="portalConfirmPasswordGroup" class="portal-input-box hidden">
+            <label for="portalConfirmPasswordInput" class="sr-only">Confirm Password</label>
+            <span class="portal-input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input
+              id="portalConfirmPasswordInput"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Confirm Password"
+            />
+              <button
+                type="button"
+                class="toggle-password-btn portal-eye-btn"
+                data-target="portalConfirmPasswordInput"
+                aria-label="Show confirm password"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+          </div>
+
+          <div id="portalRecoveryPhoneGroup" class="portal-input-box hidden">
+            <label for="portalAdminPhoneInput" class="sr-only">Recovery Mobile Number</label>
+            <span class="portal-input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <input
+              id="portalAdminPhoneInput"
+              type="tel"
+              autocomplete="tel"
+              placeholder="Recovery Mobile Number (for Forgot Password SMS)"
+            />
+          </div>
+
+          <div class="portal-form-options">
+            <label class="portal-remember-label">
+              <input id="portalRememberMe" type="checkbox" />
+              <span>Remember Me</span>
+            </label>
+            <button id="portalForgotBtn" type="button" class="portal-forgot-link">Forgot Password?</button>
+          </div>
+
+          <button id="portalLoginSubmitBtn" class="portal-submit-btn" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10 17 15 12 10 7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            <span>Login</span>
+          </button>
+
+          <div class="portal-secure-divider">
+            <span></span>
+            <small>Secure Access for Admin Only</small>
+            <span></span>
+          </div>
+
+          <div class="portal-safety-banner">
+            <span class="portal-shield-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm0 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"></path>
+              </svg>
+            </span>
+            <p>Your data is safe and secure with Kiwi Innovate</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Dark Navy SaaS Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <img
+          src="assets/kiwi-innovate-logo.png?v=20261202o"
+          alt="Kiwi Innovate Logo"
+          class="brand-logo-img"
+        />
+        <div class="brand-text">
+          <span class="brand-title">Kiwi Innovate</span>
+          <span class="brand-subtitle">Publishing &amp; Finance</span>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn icon-btn-dark mobile-only" type="button" aria-label="Close navigation">
+          &times;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-section-label">Workspace</p>
+
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="authors">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Author Details</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item nav-item-locked"
+          data-view="payments"
+          aria-disabled="true"
+          tabindex="-1"
+          title="Use Manage → inside Conference Records to open Payment Management"
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="1" y="4" width="22" height="16" rx="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+          <span>Payments</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="reports">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Reports</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.84 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-status-box">
+          <span id="apiStatusDot" class="status-dot status-checking"></span>
+          <span id="apiStatusText" class="status-text">Connecting to API...</span>
+        </div>
+
+        <button id="logoutBtn" class="nav-item nav-logout" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main White Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Utility Bar -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Open navigation">
+            &#9776;
+          </button>
+          <span id="topbarBreadcrumb" class="topbar-breadcrumb">AuthorHub / Dashboard (Conferences)</span>
+        </div>
+        <div class="topbar-right">
+          <button id="adminAuthStatusBtn" class="auth-pill auth-locked" type="button">
+            <span class="auth-dot"></span>
+            <span id="adminAuthLabel">Admin Sign In</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 1: PAYMENT MANAGEMENT ==================== -->
+      <div id="viewPayments" class="page-view hidden">
+        <header class="page-header">
+          <div class="page-header-row">
+            <div>
+              <p class="header-eyebrow">AuthorHub Finance &amp; Transactions</p>
+              <h1>Payment Management</h1>
+            </div>
+
+            <div class="page-header-actions">
+              <button id="exportExcelBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>Export Excel</span>
+              </button>
+
+              <button id="exportPdfBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span>Export PDF</span>
+              </button>
+
+              <button id="printPaymentsBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>Print</span>
+              </button>
+
+              <button id="openRecordPaymentBtn" class="btn btn-primary" type="button">
+                + Record Payment
+              </button>
+            </div>
+          </div>
+
+          <!-- 7 Payment Summary Cards -->
+          <section class="pm-stats-grid" aria-label="Payment summary metrics">
+            <article class="pm-stat-card card-purple">
+              <div class="pm-stat-top">
+                <span class="stat-label">Total Authors</span>
+                <span class="pm-icon-box icon-purple" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                  </svg>
+                </span>
+              </div>
+              <div id="pmTotalAuthors" class="stat-value">0</div>
+              <div class="stat-meta">Registered authors</div>
+            </article>
+
+            <article class="pm-stat-card card-green">
+              <div class="pm-stat-top">
+                <span class="stat-label">Total Paid Authors</span>
+                <span class="pm-icon-box icon-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div id="pmTotalPaidAuthors" class="stat-value">0</div>
+              <div class="stat-meta">Payment completed</div>
+            </article>
+
+            <article class="pm-stat-card card-orange">
+              <div class="pm-stat-top">
+                <span class="stat-label">Total Pending Authors</span>
+                <span class="pm-icon-box icon-orange" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div id="pmTotalPendingAuthors" class="stat-value">0</div>
+              <div class="stat-meta">No payment received</div>
+            </article>
+
+            <article class="pm-stat-card card-blue">
+              <div class="pm-stat-top">
+                <span class="stat-label">Total Partial Authors</span>
+                <span class="pm-icon-box icon-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                    <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                  </svg>
+                </span>
+              </div>
+              <div id="pmTotalPartialAuthors" class="stat-value">0</div>
+              <div class="stat-meta">Balance pending</div>
+            </article>
+
+            <article class="pm-stat-card card-indigo">
+              <div class="pm-stat-top">
+                <span class="stat-label">Total Payment Amount</span>
+                <span class="pm-icon-box icon-indigo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                  </svg>
+                </span>
+              </div>
+              <div id="pmTotalPaymentAmount" class="stat-value">-</div>
+              <div class="stat-meta">Total invoiced fees</div>
+            </article>
+
+            <article class="pm-stat-card card-emerald">
+              <div class="pm-stat-top">
+                <span class="stat-label">Total Collected Amount</span>
+                <span class="pm-icon-box icon-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                    <polyline points="17 6 23 6 23 12"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <div id="pmTotalCollectedAmount" class="stat-value">-</div>
+              <div class="stat-meta">Verified transactions sum</div>
+            </article>
+
+            <article class="pm-stat-card card-amber">
+              <div class="pm-stat-top">
+                <span class="stat-label">Remaining Payment Amount</span>
+                <span class="pm-icon-box icon-orange" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                </span>
+              </div>
+              <div id="pmRemainingPaymentAmount" class="stat-value">-</div>
+              <div class="stat-meta">Outstanding balance</div>
+            </article>
+          </section>
+        </header>
+
+        <main class="dashboard-content">
+          <div id="pmPrintHeader" class="print-only-header">
+            <h2>AuthorHub — Payment Management Report</h2>
+            <p id="pmPrintMeta"></p>
+          </div>
+
+          <section class="table-panel pm-table-panel" aria-label="Author payment table">
+            <!-- Search, Filter & Sort Controls -->
+            <div class="pm-filter-bar">
+              <div class="search-box pm-search-box">
+                <label for="pmSearchInput" class="sr-only">Search by author name, ID, or email</label>
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  id="pmSearchInput"
+                  type="search"
+                  placeholder="Search by Author Name, Title (No), Title (Conference), or Email..."
+                  autocomplete="off"
+                />
+                <button id="pmClearSearchBtn" class="clear-search-btn hidden" type="button" aria-label="Clear payment search">
+                  &times;
+                </button>
+              </div>
+
+              <div class="pm-filter-controls">
+                <select id="pmStatusFilter" class="filter-select" aria-label="Filter by payment status">
+                  <option value="">All Statuses</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Partial">Partial</option>
+                </select>
+
+                <input
+                  id="pmDateFilter"
+                  type="date"
+                  class="filter-input"
+                  aria-label="Filter by payment date"
+                  title="Filter by Payment Date"
+                />
+
+                <button id="pmResetFiltersBtn" class="btn btn-secondary btn-sm" type="button">Reset</button>
+              </div>
+            </div>
+
+            <div id="pmLoadingBar" class="loading-bar hidden">
+              <span class="spinner" aria-hidden="true"></span>
+              <span>Loading payment records...</span>
+            </div>
+
+            <div id="pmTableBanner" class="table-banner hidden" role="status"></div>
+
+            <!-- 11-Column Author Payment Table -->
+            <div class="table-scroll-container pm-table-scroll">
+              <table id="pmTable" class="pm-table">
+                <thead>
+                  <tr>
+                    <th class="col-sno">S.No</th>
+                    <th class="col-author-name">Author Name</th>
+                    <th class="col-pm-title-no">Title (No)</th>
+                    <th class="col-pm-title-no">Title (Conference)</th>
+                    <th class="col-email">Email</th>
+                    <th class="col-amount">Total Amount</th>
+                    <th class="col-amount">Paid Amount</th>
+                    <th class="col-amount">Pending Amount</th>
+                    <th class="col-pm-status">Payment Status</th>
+                    <th class="col-pm-date">Last Payment Date</th>
+                    <th class="col-pm-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="pmTableBody">
+                  <tr>
+                    <td colspan="11" class="empty-cell">Loading author payments...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-bar">
+              <div id="pmPaginationInfo" class="records-summary">Showing 0 records</div>
+              <div class="pagination-controls">
+                <label for="pmPageSizeSelect" class="sr-only">Rows per page</label>
+                <select id="pmPageSizeSelect" class="filter-select page-size-select">
+                  <option value="5">5 / page</option>
+                  <option value="10" selected>10 / page</option>
+                  <option value="25">25 / page</option>
+                </select>
+                <button id="pmPrevPageBtn" class="btn btn-secondary btn-sm" type="button">Previous</button>
+                <span id="pmPageIndicator" class="page-indicator">Page 1 of 1</span>
+                <button id="pmNextPageBtn" class="btn btn-secondary btn-sm" type="button">Next</button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- ==================== VIEW 2: DASHBOARD (EXISTING CONFERENCE MODULE) ==================== -->
+      <div id="viewDashboard" class="page-view">
+        <header class="page-header">
+          <div class="page-header-row">
+            <div>
+              <p class="header-eyebrow">Academic &amp; Publication Records</p>
+              <h1>CONFERENCE PUBLICATION DASHBOARD</h1>
+            </div>
+
+            <div class="page-header-actions">
+              <div class="search-box">
+                <label for="searchInput" class="sr-only">Search conferences</label>
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Search name, date, PDF no., conf no., title, or author..."
+                  autocomplete="off"
+                />
+                <button id="clearSearchBtn" class="clear-search-btn hidden" type="button" aria-label="Clear search">
+                  &times;
+                </button>
+              </div>
+
+              <button id="addConferenceBtn" class="btn btn-primary" type="button">
+                + Add Conference
+              </button>
+            </div>
+          </div>
+
+          <section class="stats-grid" aria-label="Publication statistics">
+            <article class="stat-card stat-purple">
+              <div class="stat-label">Total Conferences</div>
+              <div id="statTotalConferences" class="stat-value">0</div>
+              <div class="stat-meta">Registered conference entries</div>
+            </article>
+
+            <article class="stat-card stat-blue">
+              <div class="stat-label">Acceptance Mail Count</div>
+              <div id="statAcceptanceMail" class="stat-value">0</div>
+              <div class="stat-meta">Records with acceptance link</div>
+            </article>
+
+            <article class="stat-card stat-indigo">
+              <div class="stat-label">IEEE Paper Count</div>
+              <div id="statIeeePaper" class="stat-value">0</div>
+              <div class="stat-meta">IEEE online or published PDF</div>
+            </article>
+
+            <article class="stat-card stat-violet">
+              <div class="stat-label">Scopus Indexed Count</div>
+              <div id="statScopusIndexed" class="stat-value">0</div>
+              <div class="stat-meta">Records with Scopus index link</div>
+            </article>
+          </section>
+        </header>
+
+        <main class="dashboard-content">
+          <section class="table-panel" aria-label="Conference publications table">
+            <div class="table-toolbar">
+              <div class="table-toolbar-left">
+                <h2>Conference Records</h2>
+                <span id="recordsSummary" class="records-summary">Loading records...</span>
+              </div>
+              <div class="table-toolbar-right conference-filter-chips">
+                <button type="button" class="chip-btn active" data-filter="all">All (<span id="navCountAll">0</span>)</button>
+                <button type="button" class="chip-btn" data-filter="acceptance">Acceptance (<span id="navCountAcceptance">0</span>)</button>
+                <button type="button" class="chip-btn" data-filter="ieee">IEEE (<span id="navCountIeee">0</span>)</button>
+                <button type="button" class="chip-btn" data-filter="scopus">Scopus (<span id="navCountScopus">0</span>)</button>
+                <button id="refreshBtn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+              </div>
+            </div>
+
+            <div id="tableBanner" class="table-banner hidden" role="status"></div>
+
+            <div class="table-scroll-container">
+              <table id="conferenceTable" class="conference-table">
+                <thead>
+                  <tr>
+                    <th class="col-conf-name">CONFERENCE NAME</th>
+                    <th class="col-conf-date">CONFERENCE DATE</th>
+                    <th class="col-title-no">TITLE NO (PDF)</th>
+                    <th class="col-title-no">TITLE NO (CONFERENCE)</th>
+                    <th class="col-title">TITLE</th>
+                    <th class="col-author">AUTHOR NAME</th>
+                    <th class="col-payment">PAYMENT</th>
+                    <th class="col-link">ACCEPTANCE MAIL LINK</th>
+                    <th class="col-link">CERTIFICATE LINK</th>
+                    <th class="col-link-wide">IEEE XPLORE ONLINE PAPER LINK ADDRESS</th>
+                    <th class="col-link-wide">IEEE XPLORE PUBLISHED PDF LINK</th>
+                    <th class="col-link">INDEXED SCOPUS LINK</th>
+                    <th class="col-actions">ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="conferenceTableBody">
+                  <tr>
+                    <td colspan="13" class="empty-cell">Loading conference records...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- ==================== VIEW 2B: AUTHOR DETAILS ==================== -->
+      <div id="viewAuthorDetails" class="page-view hidden">
+        <header class="page-header">
+          <div class="page-header-row">
+            <div>
+              <p class="header-eyebrow">Workspace &bull; Conference Authors</p>
+              <h1>Author Details</h1>
+            </div>
+            <div class="page-header-actions">
+              <button id="adRefreshBtn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          <section class="table-panel" aria-label="Author details table">
+            <div class="pm-controls-bar">
+              <div class="table-toolbar-left">
+                <h2>Conference Authors</h2>
+                <span id="adSummary" class="records-summary">0 author(s)</span>
+              </div>
+
+              <div class="search-box pm-search-box">
+                <label for="adSearchInput" class="sr-only">Search author details</label>
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  id="adSearchInput"
+                  type="search"
+                  placeholder="Search by Author Name or Original Email ID..."
+                  autocomplete="off"
+                />
+                <button id="adClearSearchBtn" class="clear-search-btn hidden" type="button" aria-label="Clear author search">
+                  &times;
+                </button>
+              </div>
+            </div>
+
+            <div id="adTableBanner" class="table-banner hidden" role="status"></div>
+
+            <div class="table-scroll-container">
+              <table id="adTable" class="pm-table">
+                <thead>
+                  <tr>
+                    <th class="col-sno">S.No</th>
+                    <th class="col-author-name">Author Name</th>
+                    <th class="col-email">Author Original Email ID</th>
+                    <th class="col-pm-status">Password</th>
+                    <th class="col-pm-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adTableBody">
+                  <tr>
+                    <td colspan="5" class="empty-cell">Loading author details...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- ==================== VIEW 3: REPORTS ==================== -->
+      <div id="viewReports" class="page-view hidden">
+        <header class="page-header">
+          <div class="page-header-row">
+            <div>
+              <p class="header-eyebrow">Analytics &amp; Statements</p>
+              <h1>Payment &amp; Publication Reports</h1>
+            </div>
+            <div class="page-header-actions">
+              <button id="reportExcelBtn" class="btn btn-secondary" type="button">Export Excel</button>
+              <button id="reportPdfBtn" class="btn btn-secondary" type="button">Export PDF</button>
+              <button id="reportPrintBtn" class="btn btn-primary" type="button">Print Report</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          <div class="reports-grid">
+            <div class="info-card">
+              <h3>Payment Collection Breakdown</h3>
+              <dl class="report-dl">
+                <div><dt>Total Registered Authors</dt><dd id="repTotalAuthors">0</dd></div>
+                <div><dt>Paid Authors</dt><dd id="repPaidAuthors">0</dd></div>
+                <div><dt>Partial Authors</dt><dd id="repPartialAuthors">0</dd></div>
+                <div><dt>Pending Authors</dt><dd id="repPendingAuthors">0</dd></div>
+                <div><dt>Total Invoiced</dt><dd id="repTotalAmount">&#8377;0.00</dd></div>
+                <div><dt>Total Collected</dt><dd id="repCollectedAmount">&#8377;0.00</dd></div>
+                <div><dt>Remaining Balance</dt><dd id="repRemainingAmount">&#8377;0.00</dd></div>
+              </dl>
+            </div>
+
+            <div class="info-card">
+              <h3>Conference Publication Breakdown</h3>
+              <dl class="report-dl">
+                <div><dt>Total Conferences</dt><dd id="repConfTotal">0</dd></div>
+                <div><dt>With Acceptance Mail</dt><dd id="repConfAcceptance">0</dd></div>
+                <div><dt>IEEE Xplore Papers</dt><dd id="repConfIeee">0</dd></div>
+                <div><dt>Scopus Indexed</dt><dd id="repConfScopus">0</dd></div>
+              </dl>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- ==================== VIEW 5: SETTINGS ==================== -->
+      <div id="viewSettings" class="page-view hidden">
+        <header class="page-header">
+          <div class="page-header-row">
+            <div>
+              <p class="header-eyebrow">Admin Account</p>
+              <h1>Settings</h1>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          <div class="settings-single-wrap">
+            <div class="info-card">
+              <h3 id="settingsPasswordHeading">Admin Details</h3>
+
+              <form id="settingsPasswordForm" class="settings-password-form settings-password-form-flush" novalidate>
+                <div id="settingsPasswordAlert" class="form-alert hidden" role="alert"></div>
+
+                <div class="form-group">
+                  <label for="settingsAdminNameInput">Admin Name</label>
+                  <input
+                    id="settingsAdminNameInput"
+                    type="text"
+                    minlength="2"
+                    autocomplete="username"
+                    placeholder="Enter admin name"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="settingsAdminPhoneInput">Recovery Mobile Number (SMS Reset)</label>
+                  <input
+                    id="settingsAdminPhoneInput"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="Enter mobile number, e.g. +919876543210"
+                  />
+                </div>
+
+                <div id="settingsCurrentPassGroup" class="form-group hidden">
+                  <label for="settingsCurrentPassInput">Current Password <span class="required">*</span></label>
+                  <div class="password-input-wrap">
+                    <input
+                      id="settingsCurrentPassInput"
+                      type="password"
+                      autocomplete="current-password"
+                      placeholder="Enter current password"
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password-btn"
+                      data-target="settingsCurrentPassInput"
+                      aria-label="Show current password"
+                      aria-pressed="false"
+                    >
+                      Show
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="settingsNewPassInput">New Admin Password <span class="required">*</span></label>
+                  <div class="password-input-wrap">
+                    <input
+                      id="settingsNewPassInput"
+                      type="password"
+                      minlength="4"
+                      required
+                      autocomplete="new-password"
+                      placeholder="Enter new password (min 4 characters)"
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password-btn"
+                      data-target="settingsNewPassInput"
+                      aria-label="Show new password"
+                      aria-pressed="false"
+                    >
+                      Show
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="settingsConfirmPassInput">Confirm Password <span class="required">*</span></label>
+                  <div class="password-input-wrap">
+                    <input
+                      id="settingsConfirmPassInput"
+                      type="password"
+                      minlength="4"
+                      required
+                      autocomplete="new-password"
+                      placeholder="Re-enter new password"
+                    />
+                    <button
+                      type="button"
+                      class="toggle-password-btn"
+                      data-target="settingsConfirmPassInput"
+                      aria-label="Show confirm password"
+                      aria-pressed="false"
+                    >
+                      Show
+                    </button>
+                  </div>
+                </div>
+
+                <button id="settingsSavePasswordBtn" class="btn btn-primary btn-sm" type="submit">
+                  Update Admin Details
+                </button>
+              </form>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RECORD PAYMENT ==================== -->
+  <div id="recordPaymentModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="recordPaymentTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="recordPaymentTitle">Record Payment</h2>
+          <p class="modal-subtitle">Record a new transaction for an author. Balances update automatically.</p>
+        </div>
+        <button id="closeRecordPaymentBtn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="recordPaymentForm" novalidate>
+        <div id="rpErrorAlert" class="form-alert hidden" role="alert"></div>
+
+        <div class="form-grid">
+          <div class="form-group form-group-full">
+            <label for="rpAuthorSearch">Select Author (Searchable) <span class="required">*</span></label>
+            <input
+              id="rpAuthorSearch"
+              type="search"
+              placeholder="Type to filter authors by name, ID, or email..."
+              autocomplete="off"
+            />
+            <select id="rpAuthorSelect" required>
+              <option value="">-- Select an author --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rpAuthorName">Author Name</label>
+            <input id="rpAuthorName" type="text" readonly class="input-readonly" placeholder="Selected author name" />
+          </div>
+
+          <div class="form-group">
+            <label for="rpTotalAmount">Total Amount (&#8377;) <span class="required">*</span></label>
+            <input id="rpTotalAmount" type="number" min="0" step="0.01" required placeholder="e.g. 15000.00" />
+          </div>
+
+          <div class="form-group">
+            <label for="rpPaymentAmount">Payment Amount (&#8377;) <span class="required">*</span></label>
+            <input id="rpPaymentAmount" type="number" min="0.01" step="0.01" required placeholder="e.g. 5000.00" />
+          </div>
+
+          <div class="form-group">
+            <label for="rpPaymentDate">Payment Date <span class="required">*</span></label>
+            <input id="rpPaymentDate" type="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="rpPaymentMethod">Payment Method <span class="required">*</span></label>
+            <select id="rpPaymentMethod" required>
+              <option value="UPI">UPI</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Online Payment">Online Payment</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rpTransactionId">Transaction ID <span class="required">*</span></label>
+            <div class="inline-input-btn">
+              <input id="rpTransactionId" type="text" maxlength="120" required placeholder="e.g. TXN-20261202-001" />
+              <button id="rpGenerateTxnBtn" class="btn btn-secondary btn-sm" type="button">Generate</button>
+            </div>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="rpRemarks">Remarks</label>
+            <input id="rpRemarks" type="text" maxlength="500" placeholder="Optional installment or payment note" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="cancelRecordPaymentBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="submitRecordPaymentBtn" class="btn btn-primary" type="submit">Save Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: UPDATE PAYMENT DETAILS ==================== -->
+  <div id="editPaymentModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="editPaymentTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="editPaymentTitle">Update Payment Details</h2>
+          <p class="modal-subtitle">Amounts and payment details are temporarily locked. Admin can update Payment Status.</p>
+        </div>
+        <button id="closeEditPaymentBtn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="editPaymentForm" novalidate>
+        <input type="hidden" id="epAuthorDbId" />
+        <div id="epErrorAlert" class="form-alert hidden" role="alert"></div>
+
+        <div class="form-grid">
+          <div class="form-group form-group-full">
+            <label for="epAuthorName">Author Name</label>
+            <input id="epAuthorName" type="text" readonly class="input-readonly" />
+          </div>
+
+          <div class="form-group">
+            <label for="epTitleNoPdf">Title (No)</label>
+            <input id="epTitleNoPdf" type="text" readonly class="input-readonly" />
+          </div>
+
+          <div class="form-group">
+            <label for="epTitleNoConf">Title (Conference)</label>
+            <input id="epTitleNoConf" type="text" readonly class="input-readonly" />
+          </div>
+
+          <div class="form-group">
+            <label for="epTotalAmount">Total Amount (&#8377;) <span class="required">*</span></label>
+            <input id="epTotalAmount" type="number" min="0" step="0.01" required disabled class="input-readonly" placeholder="Enter total amount" />
+          </div>
+
+          <div class="form-group">
+            <label for="epPrevPaidAmount">Previously Paid Amount (&#8377;)</label>
+            <input id="epPrevPaidAmount" type="number" readonly disabled class="input-readonly" />
+          </div>
+
+          <div class="form-group">
+            <label for="epNewPaymentAmount">New Payment Amount (&#8377;)</label>
+            <input id="epNewPaymentAmount" type="number" min="0" step="0.01" disabled class="input-readonly" placeholder="Temporarily disabled" />
+          </div>
+
+          <div class="form-group">
+            <label for="epPaymentDate">Payment Date</label>
+            <input id="epPaymentDate" type="date" disabled class="input-readonly" />
+          </div>
+
+          <div class="form-group">
+            <label for="epPaymentMethod">Payment Method</label>
+            <select id="epPaymentMethod" disabled class="input-readonly">
+              <option value="UPI">UPI</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Online Payment">Online Payment</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="epPaymentStatus">Payment Status</label>
+            <select id="epPaymentStatus">
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+              <option value="Partial">Partial</option>
+            </select>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="epRemarks">Remarks</label>
+            <input id="epRemarks" type="text" maxlength="500" disabled class="input-readonly" placeholder="Temporarily disabled" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="cancelEditPaymentBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="submitEditPaymentBtn" class="btn btn-primary" type="submit">Update Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PAYMENT HISTORY ==================== -->
+  <div id="historyModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="historyModalTitle">Payment History</h2>
+          <p id="historyAuthorSubtitle" class="modal-subtitle"></p>
+        </div>
+        <button id="closeHistoryModalBtn" class="icon-btn" type="button" aria-label="Close history modal">&times;</button>
+      </div>
+
+      <div class="history-body">
+        <div class="history-summary-strip">
+          <div><span>Total Amount</span><strong id="histTotalAmount">&#8377;0.00</strong></div>
+          <div><span>Paid Amount</span><strong id="histPaidAmount">&#8377;0.00</strong></div>
+          <div><span>Pending Amount</span><strong id="histPendingAmount">&#8377;0.00</strong></div>
+          <div><span>Status</span><span id="histStatusBadge"></span></div>
+        </div>
+
+        <div class="table-scroll-container history-table-scroll">
+          <table class="pm-table history-table">
+            <thead>
+              <tr>
+                <th>Payment Date</th>
+                <th>Transaction ID</th>
+                <th>Payment Amount</th>
+                <th>Payment Method</th>
+                <th>Payment Status</th>
+                <th>Remarks</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr><td colspan="7" class="empty-cell">Loading payment history...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="printHistoryBtn" class="btn btn-secondary" type="button">Print History</button>
+        <button id="closeHistoryFooterBtn" class="btn btn-primary" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AUTHOR DETAILS ==================== -->
+  <div id="authorDetailsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="authorDetailsModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="authorDetailsModalTitle">Author Details</h2>
+          <p class="modal-subtitle">Author name is synced from Conference Records. Email and Password are set only by the user.</p>
+        </div>
+        <button id="closeAuthorDetailsBtn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="authorDetailsForm" novalidate>
+        <input type="hidden" id="adAuthorId" />
+        <div id="adErrorAlert" class="form-alert hidden" role="alert"></div>
+
+        <div class="form-grid">
+          <div class="form-group form-group-full">
+            <label for="adAuthorName">Author Name</label>
+            <input id="adAuthorName" type="text" readonly class="input-readonly" />
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="adOriginalEmail">Author Original Email ID</label>
+            <input id="adOriginalEmail" type="email" maxlength="255" placeholder="Enter author original email ID" />
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="adPassword">Password (Set by User)</label>
+            <div class="password-input-wrap">
+              <input
+                id="adPassword"
+                type="password"
+                minlength="4"
+                autocomplete="new-password"
+                placeholder="Enter password (min 4 characters)"
+              />
+              <button
+                type="button"
+                class="toggle-password-btn"
+                data-target="adPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+            <span id="adPasswordHint" class="field-hint">Password can only be set by the user.</span>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="adConfirmPassword">Confirm Password</label>
+            <div class="password-input-wrap">
+              <input
+                id="adConfirmPassword"
+                type="password"
+                minlength="4"
+                autocomplete="new-password"
+                placeholder="Re-enter password"
+              />
+              <button
+                type="button"
+                class="toggle-password-btn"
+                data-target="adConfirmPassword"
+                aria-label="Show confirm password"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="cancelAuthorDetailsBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="submitAuthorDetailsBtn" class="btn btn-primary" type="submit">Save Details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FORGOT PASSWORD (SMS OTP RESET) ==================== -->
+  <div id="forgotPasswordModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="forgotPasswordTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="forgotPasswordTitle">Reset Admin Password</h2>
+          <p class="modal-subtitle">Enter your original Admin mobile number to receive a 6-digit SMS reset OTP.</p>
+        </div>
+        <button id="closeForgotPasswordBtn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="forgotPasswordForm" novalidate>
+        <div id="forgotPasswordAlert" class="form-alert hidden" role="alert"></div>
+        <div id="forgotPasswordSuccess" class="table-banner hidden" role="status"></div>
+
+        <div class="form-grid">
+          <div class="form-group form-group-full">
+            <label for="fpPhoneInput">Original Admin Mobile Number <span class="required">*</span></label>
+            <input
+              id="fpPhoneInput"
+              type="tel"
+              required
+              autocomplete="tel"
+              placeholder="e.g. 9876543210 or +919876543210"
+            />
+          </div>
+
+          <div id="fpOtpStepGroup" class="form-group form-group-full hidden">
+            <div class="form-grid">
+              <div class="form-group form-group-full">
+                <label for="fpOtpInput">SMS Verification OTP <span class="required">*</span></label>
+                <input
+                  id="fpOtpInput"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="Enter 6-digit OTP"
+                />
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="fpNewPasswordInput">New Admin Password <span class="required">*</span></label>
+                <div class="password-input-wrap">
+                  <input
+                    id="fpNewPasswordInput"
+                    type="password"
+                    minlength="4"
+                    autocomplete="new-password"
+                    placeholder="Enter new password (min 4 characters)"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    data-target="fpNewPasswordInput"
+                    aria-label="Show new password"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="fpConfirmPasswordInput">Confirm New Password <span class="required">*</span></label>
+                <div class="password-input-wrap">
+                  <input
+                    id="fpConfirmPasswordInput"
+                    type="password"
+                    minlength="4"
+                    autocomplete="new-password"
+                    placeholder="Re-enter new password"
+                  />
+                  <button
+                    type="button"
+                    class="toggle-password-btn"
+                    data-target="fpConfirmPasswordInput"
+                    aria-label="Show confirm password"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="cancelForgotPasswordBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="fpSendOtpBtn" class="btn btn-primary" type="button">Send OTP via SMS</button>
+          <button id="fpResetSubmitBtn" class="btn btn-primary hidden" type="submit">Verify &amp; Reset Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN AUTHORIZATION ==================== -->
+  <div id="adminLoginModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="adminLoginTitle">Admin Authorization</h2>
+          <p id="adminLoginSubtitle" class="modal-subtitle">Enter your admin password to access payment edits and admin actions.</p>
+        </div>
+        <button id="closeAdminLoginBtn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="adminLoginForm" novalidate>
+        <div id="adminLoginAlert" class="form-alert hidden" role="alert"></div>
+        <div class="form-grid">
+          <div class="form-group form-group-full">
+            <label id="adminPasscodeLabel" for="adminPasscodeInput">Admin Password <span class="required">*</span></label>
+            <div class="password-input-wrap">
+              <input id="adminPasscodeInput" type="password" required autocomplete="current-password" placeholder="Enter admin password" />
+              <button
+                type="button"
+                class="toggle-password-btn"
+                data-target="adminPasscodeInput"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div id="adminConfirmPasscodeGroup" class="form-group form-group-full hidden">
+            <label for="adminConfirmPasscodeInput">Confirm Admin Password <span class="required">*</span></label>
+            <div class="password-input-wrap">
+              <input id="adminConfirmPasscodeInput" type="password" autocomplete="new-password" placeholder="Re-enter your admin password" />
+              <button
+                type="button"
+                class="toggle-password-btn"
+                data-target="adminConfirmPasscodeInput"
+                aria-label="Show confirm password"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelAdminLoginBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="submitAdminLoginBtn" class="btn btn-primary" type="submit">Authorize</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT CONFERENCE (PRESERVED) ==================== -->
+  <div id="conferenceModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Add Conference</h2>
+          <p class="modal-subtitle">Fields marked with * are required.</p>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="conferenceForm" novalidate>
+        <input type="hidden" id="conferenceId" />
+
+        <div id="formErrorAlert" class="form-alert hidden" role="alert"></div>
+
+        <div class="form-grid">
+          <div class="form-group form-group-full">
+            <label for="conferenceName">1. Conference Name <span class="required">*</span></label>
+            <input
+              id="conferenceName"
+              name="conference_name"
+              type="text"
+              maxlength="255"
+              required
+              placeholder="e.g. IEEE International Conference on Smart Systems"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="conferenceDate">2. Conference Date</label>
+            <input
+              id="conferenceDate"
+              name="conference_date"
+              type="text"
+              maxlength="100"
+              placeholder="e.g. 2025-11-14 or 14-16 Nov 2025"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="titleNoPdf">3. Title No (PDF)</label>
+            <input
+              id="titleNoPdf"
+              name="title_no_pdf"
+              type="text"
+              maxlength="100"
+              placeholder="e.g. PDF-1042"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="titleNoConference">4. Title No (Conference)</label>
+            <input
+              id="titleNoConference"
+              name="title_no_conference"
+              type="text"
+              maxlength="100"
+              placeholder="e.g. CONF-2025-88"
+            />
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="paperTitle">5. Title (Conference Paper Title) <span class="required">*</span></label>
+            <input
+              id="paperTitle"
+              name="title"
+              type="text"
+              maxlength="1000"
+              required
+              placeholder="e.g. Deep Learning Approaches for Edge Anomaly Detection"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="authorName">6. Author Name</label>
+            <input
+              id="authorName"
+              name="author_name"
+              type="text"
+              maxlength="255"
+              placeholder="e.g. Dr. A. Kumar, S. Priya"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="paymentStatus">7. Payment Status</label>
+            <select id="paymentStatus" name="payment_status">
+              <option value="Pending">Pending</option>
+              <option value="Partial">Partial</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="acceptanceMailLink">8. Acceptance Mail Link</label>
+            <input id="acceptanceMailLink" name="acceptance_mail_link" type="url" placeholder="https://..." />
+          </div>
+
+          <div class="form-group">
+            <label for="certificateLink">9. Certificate Link</label>
+            <input id="certificateLink" name="certificate_link" type="url" placeholder="https://..." />
+          </div>
+
+          <div class="form-group">
+            <label for="ieeeXploreOnlineLink">10. IEEE Xplore Online Paper Link Address</label>
+            <input id="ieeeXploreOnlineLink" name="ieee_xplore_online_link" type="url" placeholder="https://ieeexplore.ieee.org/document/..." />
+          </div>
+
+          <div class="form-group">
+            <label for="ieeeXplorePdfLink">11. IEEE Xplore Published PDF Link</label>
+            <input id="ieeeXplorePdfLink" name="ieee_xplore_pdf_link" type="url" placeholder="https://ieeexplore.ieee.org/stamp/..." />
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="indexedScopusLink">12. Indexed Scopus Link</label>
+            <input id="indexedScopusLink" name="indexed_scopus_link" type="url" placeholder="https://www.scopus.com/record/..." />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="cancelModalBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="saveConferenceBtn" class="btn btn-primary" type="submit">Save Conference</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM DELETE ==================== -->
+  <div id="deleteModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="deleteModalTitle">Confirm Delete</h2>
+          <p class="modal-subtitle">This action cannot be undone.</p>
+        </div>
+        <button id="closeDeleteModalBtn" class="icon-btn" type="button" aria-label="Close delete dialog">&times;</button>
+      </div>
+
+      <div class="delete-body">
+        <p id="deletePromptText">Are you sure you want to delete this record?</p>
+        <div class="delete-preview">
+          <strong id="deleteTargetName"></strong>
+          <span id="deleteTargetTitle"></span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="cancelDeleteBtn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="confirmDeleteBtn" class="btn btn-danger" type="button">Delete Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+  <script src="app.js?v=20261202q"></script>
+</body>
+</html>
